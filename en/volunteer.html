@@ -94,10 +94,29 @@ description: "Volunteer with CIRTA and take part in robotics projects, STEAM edu
 
                     <fieldset id="seccion-practica" style="display:none;">
                         <legend>About your internship</legend>
+                        <p><em>For now, all our internships are <strong>remote</strong>.</em></p>
                         <div class="form-group">
-                            <label for="practica_motivacion">What motivates you to do your internship at CIRTA?</label>
-                            <textarea class="form-control" name="practica_motivacion" id="practica_motivacion" rows="3" placeholder="Tell us what interests you about our work and what you hope to learn..."></textarea>
-                            <small id="error-practica_motivacion" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                            <label>Which technology area would you like to do your internship in?</label><br>
+                            <div class="checkbox">
+                                <label><input type="checkbox" name="practica_areas" value="Programación y software"> Programming and software development</label>
+                            </div>
+                            <div class="checkbox">
+                                <label><input type="checkbox" name="practica_areas" value="Electrónica"> Electronics</label>
+                            </div>
+                            <div class="checkbox">
+                                <label><input type="checkbox" name="practica_areas" value="Robótica"> Robotics</label>
+                            </div>
+                            <div class="checkbox">
+                                <label><input type="checkbox" name="practica_areas" value="Visión computacional e IA"> Computer vision and artificial intelligence</label>
+                            </div>
+                            <div class="checkbox">
+                                <label><input type="checkbox" name="practica_areas" value="Diseño mecánico"> Mechanical design</label>
+                            </div>
+                            <div class="checkbox">
+                                <label><input type="checkbox" id="check-area-otra" value="Otra"> Other</label>
+                            </div>
+                            <input type="text" class="form-control" name="practica_area_otra" id="practica_area_otra" placeholder="Specify another area" style="display:none; margin-top: 10px;">
+                            <small id="error-practica_areas" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                         </div>
                         <div class="form-group">
                             <label for="practica_horas_totales">How many total hours does your internship require?</label>
@@ -105,14 +124,13 @@ description: "Volunteer with CIRTA and take part in robotics projects, STEAM edu
                             <small id="error-practica_horas_totales" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                         </div>
                         <div class="form-group">
-                            <label for="practica_modalidad">Preferred modality</label>
-                            <select class="form-control" name="practica_modalidad" id="practica_modalidad">
+                            <label for="practica_periodo">When would you like to do it?</label>
+                            <select class="form-control" name="practica_periodo" id="practica_periodo">
                                 <option value="">Select an option</option>
-                                <option value="Presencial">On-site</option>
-                                <option value="Remota">Remote</option>
-                                <option value="Híbrida">Hybrid</option>
+                                <option value="Verano">During the summer (full-time)</option>
+                                <option value="Semestre por horas">Part-time during the semester</option>
                             </select>
-                            <small id="error-practica_modalidad" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                            <small id="error-practica_periodo" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                         </div>
                     </fieldset>
 

@@ -94,10 +94,29 @@ description: "Seja voluntário ou voluntária na CIRTA e participe de projetos d
 
                     <fieldset id="seccion-practica" style="display:none;">
                         <legend>Sobre o seu estágio</legend>
+                        <p><em>Por enquanto, todos os nossos estágios são <strong>remotos</strong>.</em></p>
                         <div class="form-group">
-                            <label for="practica_motivacion">O que te motiva a fazer seu estágio na CIRTA?</label>
-                            <textarea class="form-control" name="practica_motivacion" id="practica_motivacion" rows="3" placeholder="Conte o que te interessa no nosso trabalho e o que espera aprender..."></textarea>
-                            <small id="error-practica_motivacion" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                            <label>Em qual área tecnológica você gostaria de fazer seu estágio?</label><br>
+                            <div class="checkbox">
+                                <label><input type="checkbox" name="practica_areas" value="Programación y software"> Programação e desenvolvimento de software</label>
+                            </div>
+                            <div class="checkbox">
+                                <label><input type="checkbox" name="practica_areas" value="Electrónica"> Eletrônica</label>
+                            </div>
+                            <div class="checkbox">
+                                <label><input type="checkbox" name="practica_areas" value="Robótica"> Robótica</label>
+                            </div>
+                            <div class="checkbox">
+                                <label><input type="checkbox" name="practica_areas" value="Visión computacional e IA"> Visão computacional e inteligência artificial</label>
+                            </div>
+                            <div class="checkbox">
+                                <label><input type="checkbox" name="practica_areas" value="Diseño mecánico"> Design mecânico</label>
+                            </div>
+                            <div class="checkbox">
+                                <label><input type="checkbox" id="check-area-otra" value="Otra"> Outra</label>
+                            </div>
+                            <input type="text" class="form-control" name="practica_area_otra" id="practica_area_otra" placeholder="Especifique outra área" style="display:none; margin-top: 10px;">
+                            <small id="error-practica_areas" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                         </div>
                         <div class="form-group">
                             <label for="practica_horas_totales">Quantas horas totais o seu estágio exige?</label>
@@ -105,14 +124,13 @@ description: "Seja voluntário ou voluntária na CIRTA e participe de projetos d
                             <small id="error-practica_horas_totales" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                         </div>
                         <div class="form-group">
-                            <label for="practica_modalidad">Modalidade preferida</label>
-                            <select class="form-control" name="practica_modalidad" id="practica_modalidad">
+                            <label for="practica_periodo">Quando você gostaria de fazê-lo?</label>
+                            <select class="form-control" name="practica_periodo" id="practica_periodo">
                                 <option value="">Selecione uma opção</option>
-                                <option value="Presencial">Presencial</option>
-                                <option value="Remota">Remota</option>
-                                <option value="Híbrida">Híbrida</option>
+                                <option value="Verano">Durante o verão (tempo integral)</option>
+                                <option value="Semestre por horas">Por horas durante o semestre</option>
                             </select>
-                            <small id="error-practica_modalidad" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                            <small id="error-practica_periodo" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                         </div>
                     </fieldset>
 

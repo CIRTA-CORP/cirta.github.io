@@ -89,6 +89,16 @@ document.addEventListener("DOMContentLoaded", function() {
         // Deshabilitado = no se envía cuando no aplica
         seccionPractica.disabled = !esPractica();
     };
+    // Campo "Otra" área tecnológica
+    const checkAreaOtra = document.getElementById('check-area-otra');
+    const inputAreaOtra = document.getElementById('practica_area_otra');
+    if (checkAreaOtra && inputAreaOtra) {
+        checkAreaOtra.addEventListener('change', (e) => {
+            inputAreaOtra.style.display = e.target.checked ? 'block' : 'none';
+            if (e.target.checked) inputAreaOtra.focus(); else inputAreaOtra.value = '';
+        });
+    }
+
     if (selectTipo) {
         selectTipo.addEventListener('change', actualizarSeccionPractica);
         actualizarSeccionPractica();
@@ -143,19 +153,25 @@ document.addEventListener("DOMContentLoaded", function() {
             }
             
             if (esPractica()) {
-                const motivacion = document.getElementById('practica_motivacion').value.trim();
+                const areas = document.querySelectorAll('input[name="practica_areas"]:checked');
+                const checkAreaOtra = document.getElementById('check-area-otra');
+                const areaOtra = document.getElementById('practica_area_otra').value.trim();
                 const horasTotales = document.getElementById('practica_horas_totales').value;
-                const modalidad = document.getElementById('practica_modalidad').value;
-                if (motivacion.length < 10 || motivacion.length > 1000) {
-                    showError('practica_motivacion', 'Cuéntanos qué te motiva (entre 10 y 1000 caracteres).');
+                const periodo = document.getElementById('practica_periodo').value;
+                if (areas.length === 0 && !checkAreaOtra.checked) {
+                    showError('practica_areas', 'Selecciona al menos un área tecnológica.');
+                    haveError = true;
+                } else if (checkAreaOtra.checked && areaOtra.length < 3) {
+                    showError('practica_areas', 'Especifica la otra área tecnológica.');
+                    document.getElementById('practica_area_otra').style.border = '2px solid red';
                     haveError = true;
                 }
                 if (!horasTotales || isNaN(horasTotales) || Number(horasTotales) < 1 || Number(horasTotales) > 2000) {
                     showError('practica_horas_totales', 'Ingresa las horas totales de tu práctica (entre 1 y 2000).');
                     haveError = true;
                 }
-                if (!modalidad) {
-                    showError('practica_modalidad', 'Selecciona una modalidad.');
+                if (!periodo) {
+                    showError('practica_periodo', 'Indica si la harías en verano o por horas durante el semestre.');
                     haveError = true;
                 }
             }

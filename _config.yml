@@ -19,7 +19,7 @@ newsletter_endpoint: "https://script.google.com/macros/s/AKfycbyQi9EXzQx7O1N5_l_
 # ID de medición de Google Analytics 4 (G-XXXXXXXXXX).
 # Mientras esté vacío, no se carga Analytics ni se muestra el banner de cookies.
 # Analytics solo se carga si la persona acepta en el banner.
-google_analytics: ""
+google_analytics: "G-XLC8M940NT"
 
 plugins:
   - jekyll-sitemap

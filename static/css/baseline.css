@@ -523,3 +523,10 @@ hr:has(+ .goals), .goals + hr { display: none; }
 .privacy-table thead th { background: #f1ebfb; }
 .privacy-unsubscribe { margin: 10px 0 4px; max-width: 460px; }
 @media (max-width: 600px) { .privacy-table th[scope=row] { white-space: normal; } }
+
+/* Banner de cookies */
+.cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1050; max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #ddd; border-left: 4px solid #A475EA; box-shadow: 0 4px 16px rgba(0,0,0,.15); padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 15px; }
+.cookie-banner[hidden] { display: none; }
+.cookie-banner p { margin: 0; flex: 1 1 300px; text-align: left; line-height: 1.4; }
+.cookie-actions { display: flex; gap: 8px; }
+.cookie-actions .btn { padding: 8px 16px; font-size: 13px; }

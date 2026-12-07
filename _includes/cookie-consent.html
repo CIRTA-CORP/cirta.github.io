@@ -1,0 +1,64 @@
+{% if site.google_analytics and site.google_analytics != "" %}
+{% assign cc_lang = page.lang | default: "es" %}
+{% assign cc_prefix = "" %}{% if cc_lang != "es" %}{% assign cc_prefix = "/" | append: cc_lang %}{% endif %}
+{% if cc_lang == "en" %}{% assign cc_text = "We use Google Analytics cookies to understand how the site is used. They are only activated if you accept." %}{% assign cc_ok = "Accept" %}{% assign cc_no = "Reject" %}{% assign cc_more = "Privacy policy" %}
+{% elsif cc_lang == "pt" %}{% assign cc_text = "Usamos cookies do Google Analytics para entender como o site é usado. Eles só são ativados se você aceitar." %}{% assign cc_ok = "Aceitar" %}{% assign cc_no = "Recusar" %}{% assign cc_more = "Política de privacidade" %}
+{% else %}{% assign cc_text = "Usamos cookies de Google Analytics para entender cómo se usa el sitio. Solo se activan si las aceptas." %}{% assign cc_ok = "Aceptar" %}{% assign cc_no = "Rechazar" %}{% assign cc_more = "Política de privacidad" %}{% endif %}
+<div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookies" hidden>
+    <p>{{ cc_text }} <a href="{{ cc_prefix }}/privacy.html">{{ cc_more }}</a></p>
+    <div class="cookie-actions">
+        <button type="button" class="btn btn-default" data-consent="denied">{{ cc_no }}</button>
+        <button type="button" class="btn btn-primary" data-consent="granted">{{ cc_ok }}</button>
+    </div>
+</div>
+<script>
+(function () {
+    var GA_ID = "{{ site.google_analytics }}";
+    var KEY = "cirta_cookie_consent";
+    var banner = document.getElementById("cookie-banner");
+    function load() {
+        if (window.__gaLoaded) return;
+        window.__gaLoaded = true;
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag("js", new Date());
+        gtag("config", GA_ID);
+    }
+    function clearGa() {
+        document.cookie.split(";").forEach(function (c) {
+            var name = c.split("=")[0].trim();
+            if (name.indexOf("_ga") === 0) {
+                var host = location.hostname.replace(/^www\./, "");
+                ["", "; domain=" + location.hostname, "; domain=." + host].forEach(function (d) {
+                    document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+                });
+            }
+        });
+    }
+    var choice = null;
+    try { choice = localStorage.getItem(KEY); } catch (e) {}
+    if (choice === "granted") load();
+    else if (choice !== "denied") banner.hidden = false;
+    banner.addEventListener("click", function (e) {
+        var v = e.target.getAttribute("data-consent");
+        if (!v) return;
+        try { localStorage.setItem(KEY, v); } catch (err) {}
+        banner.hidden = true;
+        if (v === "granted") load(); else clearGa();
+    });
+    // Enlace "Configurar cookies" del pie de página: vuelve a mostrar el banner.
+    document.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("[data-cookie-settings]")) {
+            e.preventDefault();
+            try { localStorage.removeItem(KEY); } catch (err) {}
+            if (window.__gaLoaded) { clearGa(); location.reload(); return; }
+            banner.hidden = false;
+        }
+    });
+})();
+</script>
+{% endif %}

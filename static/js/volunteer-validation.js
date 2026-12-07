@@ -170,6 +170,21 @@ document.addEventListener("DOMContentLoaded", function() {
                     showError('practica_horas_totales', 'Ingresa las horas totales de tu práctica (entre 1 y 2000).');
                     haveError = true;
                 }
+                const inicio = document.getElementById('practica_inicio').value;
+                const experiencia = document.getElementById('practica_experiencia').value.trim();
+                const cv = document.getElementById('practica_cv').value.trim();
+                if (!inicio) {
+                    showError('practica_inicio', 'Indica cuándo deberías comenzar tu práctica.');
+                    haveError = true;
+                }
+                if (experiencia.length > 1500) {
+                    showError('practica_experiencia', 'Resume tu experiencia en máximo 1500 caracteres.');
+                    haveError = true;
+                }
+                if (!/^https?:\/\/\S+\.\S+/.test(cv) || cv.length > 500) {
+                    showError('practica_cv', 'Ingresa un link válido a tu CV (debe comenzar con http:// o https://).');
+                    haveError = true;
+                }
                 if (!periodo) {
                     showError('practica_periodo', 'Indica si la harías en verano o por horas durante el semestre.');
                     haveError = true;

@@ -79,29 +79,31 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // Sección de práctica: visible solo cuando el tipo es "Práctica"
+    // Secciones por tipo de participación: cada tipo tiene su introducción y sus preguntas
     const selectTipo = document.getElementById('tipo');
-    const seccionPractica = document.getElementById('seccion-practica');
     const esPractica = () => selectTipo && selectTipo.value === 'Práctica';
+    const esProyecto = () => selectTipo && selectTipo.value === 'Proyecto';
+    const esVoluntariado = () => !esPractica() && !esProyecto();
+    const ASUNTOS = {
+        'Práctica': 'Nueva postulación de Práctica CIRTA',
+        'Proyecto': 'Nueva postulación de Proyecto CIRTA',
+        'Voluntariado': 'Nuevo registro de Voluntariado CIRTA'
+    };
+    const mostrar = (el, visible) => {
+        if (!el) return;
+        el.style.display = visible ? '' : 'none';
+        // Deshabilitado = no se valida ni se envía
+        el.querySelectorAll('input, textarea, select').forEach(campo => { campo.disabled = !visible; });
+    };
     const actualizarSeccionPractica = () => {
-        if (!seccionPractica) return;
-        seccionPractica.style.display = esPractica() ? 'block' : 'none';
-        // Deshabilitado = no se envía cuando no aplica
-        seccionPractica.disabled = !esPractica();
-        // Texto de introducción enfocado en práctica o en voluntariado
-        const introGeneral = document.getElementById('intro-general');
-        const introPractica = document.getElementById('intro-practica');
-        if (introGeneral && introPractica) {
-            introGeneral.style.display = esPractica() ? 'none' : '';
-            introPractica.style.display = esPractica() ? '' : 'none';
-        }
+        mostrar(document.getElementById('seccion-practica'), esPractica());
+        mostrar(document.getElementById('seccion-proyecto'), esProyecto());
+        mostrar(document.getElementById('intro-general'), esVoluntariado());
+        mostrar(document.getElementById('intro-practica'), esPractica());
+        mostrar(document.getElementById('intro-proyecto'), esProyecto());
+        document.querySelectorAll('[data-solo-voluntariado]').forEach(grupo => mostrar(grupo, esVoluntariado()));
         const asunto = form && form.querySelector('input[name="_subject"]');
-        if (asunto) asunto.value = esPractica() ? 'Nueva postulación de Práctica CIRTA' : 'Nuevo registro de Voluntariado CIRTA';
-        // Preguntas generales que la sección de práctica reemplaza
-        document.querySelectorAll('[data-no-practica]').forEach(grupo => {
-            grupo.style.display = esPractica() ? 'none' : '';
-            grupo.querySelectorAll('input, textarea, select').forEach(el => { el.disabled = esPractica(); });
-        });
+        if (asunto) asunto.value = ASUNTOS[selectTipo.value] || ASUNTOS['Voluntariado'];
     };
     if (selectTipo) {
         selectTipo.addEventListener('change', actualizarSeccionPractica);
@@ -146,26 +148,26 @@ document.addEventListener("DOMContentLoaded", function() {
                 showError('ubicacion','La ubicación ingresada es muy corta o inválida.');
                 haveError=true;
             }
-            // Universidad, carrera y año: obligatorios en práctica, opcionales en el resto
+            // Universidad, carrera y año: obligatorios en práctica y proyecto, opcionales en voluntariado
             const textoAcademico = [['universidad', 'la universidad o institución'], ['carrera', 'la carrera']];
             textoAcademico.forEach(([id, nombreCampo]) => {
                 const valor = document.getElementById(id).value.trim();
-                if ((esPractica() && valor.length < 2) || valor.length > 100 || (valor && valor.length < 2)) {
+                if ((!esVoluntariado() && valor.length < 2) || valor.length > 100 || (valor && valor.length < 2)) {
                     showError(id, `Ingresa ${nombreCampo} (entre 2 y 100 caracteres).`);
                     haveError = true;
                 }
             });
-            if (esPractica() && !document.getElementById('anio_estudio').value) {
+            if (!esVoluntariado() && !document.getElementById('anio_estudio').value) {
                 showError('anio_estudio', 'Selecciona tu año de estudio.');
                 haveError = true;
             }
 
-            if (!esPractica() && (!validateAvailability(disponibilidad))) {
+            if (esVoluntariado() && (!validateAvailability(disponibilidad))) {
                 showError('disponibilidad', 'Por favor, detalla tu disponibilidad horaria (ej: fines de semana).');
                 haveError = true;
             }
 
-            if (!esPractica() && (!validateHours(horasSemanales))) {
+            if (esVoluntariado() && (!validateHours(horasSemanales))) {
                 showError('horas_semanales', 'Ingresa una cantidad de horas válida (entre 1 y 40).');
                 haveError = true;
             }
@@ -203,14 +205,56 @@ document.addEventListener("DOMContentLoaded", function() {
                 }
             }
 
+            if (esProyecto()) {
+                const val = id => document.getElementById(id).value.trim();
+                if (!val('proyecto_tipo')) {
+                    showError('proyecto_tipo', 'Selecciona el tipo de proyecto.');
+                    haveError = true;
+                }
+                if (!val('proyecto_tema')) {
+                    showError('proyecto_tema', 'Indica si ya tienes un tema.');
+                    haveError = true;
+                }
+                if (val('proyecto_descripcion').length < 10 || val('proyecto_descripcion').length > 1500) {
+                    showError('proyecto_descripcion', 'Cuéntanos sobre tu proyecto (entre 10 y 1500 caracteres).');
+                    haveError = true;
+                }
+                if (val('proyecto_profesor').length > 100) {
+                    showError('proyecto_profesor', 'Máximo 100 caracteres.');
+                    haveError = true;
+                }
+                if (val('proyecto_duracion').length < 2 || val('proyecto_duracion').length > 100) {
+                    showError('proyecto_duracion', 'Indica cuánto dura tu proyecto (ej: 1 semestre).');
+                    haveError = true;
+                }
+                const horas = val('proyecto_horas_semanales');
+                if (!horas || isNaN(horas) || Number(horas) < 1 || Number(horas) > 45) {
+                    showError('proyecto_horas_semanales', 'Ingresa las horas semanales (entre 1 y 45).');
+                    haveError = true;
+                }
+                if (!val('proyecto_inicio')) {
+                    showError('proyecto_inicio', 'Indica cuándo te gustaría comenzar.');
+                    haveError = true;
+                }
+                if (val('proyecto_experiencia').length > 1500) {
+                    showError('proyecto_experiencia', 'Resume tu experiencia en máximo 1500 caracteres.');
+                    haveError = true;
+                }
+                const cv = val('proyecto_cv');
+                if (cv && (!/^https?:\/\/\S+\.\S+/.test(cv) || cv.length > 500)) {
+                    showError('proyecto_cv', 'Ingresa un link válido (debe comenzar con http:// o https://).');
+                    haveError = true;
+                }
+            }
+
             // Verify that at least one interest or the "Otro" option is selected 
-            if (!esPractica() && (interesesSeleccionados.length === 0 && !checkOtro.checked)) {
+            if (esVoluntariado() && (interesesSeleccionados.length === 0 && !checkOtro.checked)) {
                 showError('intereses','Por favor selecciona al menos un área en la que te gustaría colaborar.');
                 haveError=true;
             }
 
             // Verify that if they selected "Otro", they actually wrote something
-            if (!esPractica() && (checkOtro.checked && inputOtro.value.trim().length < 3)) {
+            if (esVoluntariado() && (checkOtro.checked && inputOtro.value.trim().length < 3)) {
                 showError('intereses','Por favor especifica tu otro interés de forma clara.');
                 inputOtro.style.border = '2px solid red';
                 haveError=true;
@@ -258,7 +302,7 @@ document.addEventListener("DOMContentLoaded", function() {
             const data = new FormData(form);
             
             // If "Otro" is checked, we append that info to the interests in a clear way
-            if (!esPractica() && checkOtro.checked && inputOtro.value) {
+            if (esVoluntariado() && checkOtro.checked && inputOtro.value) {
                 data.append('intereses', `Otro: ${inputOtro.value}`);
             }
             

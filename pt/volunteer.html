@@ -70,6 +70,18 @@ description: "Seja voluntário ou voluntária na CIRTA e participe de projetos d
                         <li><strong>Comece</strong>Você entra no projeto na data de que precisa.</li>
                     </ol>
                 </div>
+                <div id="intro-proyecto" style="display:none;">
+                    <h2 id="proyecto">Projetos: TCC, dissertação ou pesquisa</h2>
+                    <p>Você está fazendo seu TCC, dissertação ou um projeto de pesquisa? Na CIRTA você pode desenvolvê-lo em torno das nossas linhas de trabalho, como o Zorzal ou o monitoramento marinho com ROV, ou nos propor seu próprio tema.</p>
+                    <p>Se ainda não tem um tema definido, conte o que te interessa e buscamos juntos uma ideia que sirva para o seu projeto e para o nosso trabalho.</p>
+
+                    <h3>Como funciona o processo</h3>
+                    <ol class="steps">
+                        <li><strong>Conte sobre seu projeto</strong>Preencha o formulário com sua ideia ou tema, os prazos e sua experiência.</li>
+                        <li><strong>Vamos conversar</strong>A equipe entra em contato para ver como seu projeto se encaixa nas nossas linhas de trabalho.</li>
+                        <li><strong>Comece</strong>Definimos juntos o escopo e você entra na equipe.</li>
+                    </ol>
+                </div>
                 <hr>
 
                 <form id="formularioVoluntario" action="https://script.google.com/macros/s/AKfycbwiWX2IR3Q_jpX3P4yuk9QKGCo2qOJg1k01mdE621aBQK-I6KMP9kpfq7Xw0PgfK5fn/exec" method="POST">
@@ -178,8 +190,69 @@ description: "Seja voluntário ou voluntária na CIRTA e participe de projetos d
                         </div>
                     </fieldset>
 
+                    <fieldset id="seccion-proyecto" style="display:none;">
+                        <legend>Sobre o seu projeto</legend>
+                        <div class="form-group">
+                            <label for="proyecto_tipo">Tipo de projeto</label>
+                            <select class="form-control" name="proyecto_tipo" id="proyecto_tipo">
+                                <option value="">Selecione uma opção</option>
+                                <option value="Tesis o memoria">TCC ou dissertação</option>
+                                <option value="Investigación">Projeto de pesquisa</option>
+                                <option value="Proyecto de curso">Projeto de disciplina</option>
+                                <option value="Otro">Outro</option>
+                            </select>
+                            <small id="error-proyecto_tipo" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_tema">Você já tem um tema?</label>
+                            <select class="form-control" name="proyecto_tema" id="proyecto_tema">
+                                <option value="">Selecione uma opção</option>
+                                <option value="Tengo un tema definido">Sim, tenho um tema definido</option>
+                                <option value="Tengo una idea general">Tenho uma ideia geral</option>
+                                <option value="Busco un tema">Não, quero que me proponham um</option>
+                            </select>
+                            <small id="error-proyecto_tema" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_descripcion">Conte sobre o seu projeto</label>
+                            <textarea class="form-control" name="proyecto_descripcion" id="proyecto_descripcion" rows="3" placeholder="Descreva sua ideia ou tema, ou a área tecnológica que te interessa (ex: robótica, visão computacional, eletrônica)..."></textarea>
+                            <small id="error-proyecto_descripcion" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_profesor">Orientador/a (se tiver)</label>
+                            <input type="text" class="form-control" name="proyecto_profesor" id="proyecto_profesor" placeholder="Nome e universidade">
+                            <small id="error-proyecto_profesor" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_duracion">Qual é a duração do seu projeto?</label>
+                            <input type="text" class="form-control" name="proyecto_duracion" id="proyecto_duracion" placeholder="Ex: 1 semestre, 1 ano">
+                            <small id="error-proyecto_duracion" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_horas_semanales">Horas semanais que pode dedicar</label>
+                            <input type="number" class="form-control" name="proyecto_horas_semanales" id="proyecto_horas_semanales" min="1" max="45" placeholder="Ex: 10">
+                            <small id="error-proyecto_horas_semanales" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_inicio">Quando você gostaria de começar?</label>
+                            <input type="date" class="form-control" name="proyecto_inicio" id="proyecto_inicio">
+                            <small id="error-proyecto_inicio" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_experiencia">Sua experiência</label>
+                            <small style="display:block; margin-bottom:5px;">A experiência <strong>não</strong> é usada para rejeitar candidatos: ela nos ajuda a encontrar projetos alinhados aos seus interesses e à sua experiência atual.</small>
+                            <textarea class="form-control" name="proyecto_experiencia" id="proyecto_experiencia" rows="3" placeholder="Projetos, disciplinas, trabalhos ou tecnologias que você já usou..."></textarea>
+                            <small id="error-proyecto_experiencia" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_cv">Link para o seu currículo (opcional)</label>
+                            <input type="url" class="form-control" name="proyecto_cv" id="proyecto_cv" placeholder="Ex: link do Google Drive, LinkedIn ou similar (com acesso público)">
+                            <small id="error-proyecto_cv" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                    </fieldset>
 
-                    <div class="form-group" data-no-practica>
+
+                    <div class="form-group" data-solo-voluntariado>
                         <label>Em que você tem interesse em colaborar?</label><br>
                         <div class="checkbox">
                             <label><input type="checkbox" name="intereses" value="Investigación y desarrollo"> Pesquisa e desenvolvimento</label>
@@ -200,29 +273,29 @@ description: "Seja voluntário ou voluntária na CIRTA e participe de projetos d
                         <small id="error-intereses" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
 
-                    <div class="form-group" data-no-practica>
+                    <div class="form-group" data-solo-voluntariado>
                          <label>Disponibilidade de horário</label>
                          <input type="text" class="form-control" name="disponibilidad" id="disponibilidad" placeholder="Ex: Fins de semana, após as 16h durante a semana, etc.">
                          <small id="error-disponibilidad" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
 
-                    <div class="form-group" data-no-practica>
+                    <div class="form-group" data-solo-voluntariado>
                          <label>Horas semanais</label>
                          <input type="number" class="form-control" name="horas_semanales" id="horas_semanales" min="1" placeholder="Ex: 5">
                          <small id="error-horas_semanales" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
 
-                    <div class="form-group" data-no-practica>
+                    <div class="form-group" data-solo-voluntariado>
                         <label>Experiência prévia (breve descrição)</label>
                         <textarea class="form-control" name="experiencia" id="experiencia" rows="3" placeholder="Conte-nos um pouco sobre sua experiência..."></textarea>
                     </div>
 
-                    <div class="form-group" data-no-practica>
+                    <div class="form-group" data-solo-voluntariado>
                         <label>Você tem habilidades específicas que gostaria de contribuir?</label>
                         <textarea class="form-control" name="habilidades" id="habilidades" rows="3" placeholder="Ex: programação, redação, design, gestão de projetos..."></textarea>
                     </div>
 
-                    <div class="form-group" data-no-practica>
+                    <div class="form-group" data-solo-voluntariado>
                         <label>Comentários adicionais / Por que você quer ser voluntário(a)?</label>
                         <textarea class="form-control" name="comentarios" id="comentarios" rows="3"></textarea>
                     </div>

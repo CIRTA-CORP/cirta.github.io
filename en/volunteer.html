@@ -92,6 +92,31 @@ description: "Volunteer with CIRTA and take part in robotics projects, STEAM edu
                         </select>
                     </div>
 
+                    <fieldset id="seccion-practica" style="display:none;">
+                        <legend>About your internship</legend>
+                        <div class="form-group">
+                            <label for="practica_motivacion">What motivates you to do your internship at CIRTA?</label>
+                            <textarea class="form-control" name="practica_motivacion" id="practica_motivacion" rows="3" placeholder="Tell us what interests you about our work and what you hope to learn..."></textarea>
+                            <small id="error-practica_motivacion" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="practica_horas_totales">How many total hours does your internship require?</label>
+                            <input type="number" class="form-control" name="practica_horas_totales" id="practica_horas_totales" min="1" max="2000" placeholder="E.g.: 360">
+                            <small id="error-practica_horas_totales" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="practica_modalidad">Preferred modality</label>
+                            <select class="form-control" name="practica_modalidad" id="practica_modalidad">
+                                <option value="">Select an option</option>
+                                <option value="Presencial">On-site</option>
+                                <option value="Remota">Remote</option>
+                                <option value="Híbrida">Hybrid</option>
+                            </select>
+                            <small id="error-practica_modalidad" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                    </fieldset>
+
+
                     <div class="form-group">
                         <label>What would you like to help with?</label><br>
                         <div class="checkbox">

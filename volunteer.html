@@ -91,6 +91,31 @@ description: "Súmate como voluntario o voluntaria en CIRTA y participa en proye
                         </select>
                     </div>
 
+                    <fieldset id="seccion-practica" style="display:none;">
+                        <legend>Sobre tu práctica profesional</legend>
+                        <div class="form-group">
+                            <label for="practica_motivacion">¿Qué te motiva a hacer tu práctica en CIRTA?</label>
+                            <textarea class="form-control" name="practica_motivacion" id="practica_motivacion" rows="3" placeholder="Cuéntanos qué te interesa de nuestro trabajo y qué esperas aprender..."></textarea>
+                            <small id="error-practica_motivacion" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="practica_horas_totales">¿Cuántas horas totales exige tu práctica?</label>
+                            <input type="number" class="form-control" name="practica_horas_totales" id="practica_horas_totales" min="1" max="2000" placeholder="Ej: 360">
+                            <small id="error-practica_horas_totales" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="practica_modalidad">Modalidad preferida</label>
+                            <select class="form-control" name="practica_modalidad" id="practica_modalidad">
+                                <option value="">Selecciona una opción</option>
+                                <option value="Presencial">Presencial</option>
+                                <option value="Remota">Remota</option>
+                                <option value="Híbrida">Híbrida</option>
+                            </select>
+                            <small id="error-practica_modalidad" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                    </fieldset>
+
+
                     <div class="form-group">
                         <label>¿En qué estás interesado/a colaborar?</label><br>
                         <div class="checkbox">

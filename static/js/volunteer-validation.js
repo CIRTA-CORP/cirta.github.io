@@ -79,6 +79,21 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
+    // Sección de práctica: visible solo cuando el tipo es "Práctica"
+    const selectTipo = document.getElementById('tipo');
+    const seccionPractica = document.getElementById('seccion-practica');
+    const esPractica = () => selectTipo && selectTipo.value === 'Práctica';
+    const actualizarSeccionPractica = () => {
+        if (!seccionPractica) return;
+        seccionPractica.style.display = esPractica() ? 'block' : 'none';
+        // Deshabilitado = no se envía cuando no aplica
+        seccionPractica.disabled = !esPractica();
+    };
+    if (selectTipo) {
+        selectTipo.addEventListener('change', actualizarSeccionPractica);
+        actualizarSeccionPractica();
+    }
+
     if (form) {
         form.addEventListener("submit", function(event) {
             event.preventDefault();
@@ -127,6 +142,24 @@ document.addEventListener("DOMContentLoaded", function() {
                 haveError = true;
             }
             
+            if (esPractica()) {
+                const motivacion = document.getElementById('practica_motivacion').value.trim();
+                const horasTotales = document.getElementById('practica_horas_totales').value;
+                const modalidad = document.getElementById('practica_modalidad').value;
+                if (motivacion.length < 10 || motivacion.length > 1000) {
+                    showError('practica_motivacion', 'Cuéntanos qué te motiva (entre 10 y 1000 caracteres).');
+                    haveError = true;
+                }
+                if (!horasTotales || isNaN(horasTotales) || Number(horasTotales) < 1 || Number(horasTotales) > 2000) {
+                    showError('practica_horas_totales', 'Ingresa las horas totales de tu práctica (entre 1 y 2000).');
+                    haveError = true;
+                }
+                if (!modalidad) {
+                    showError('practica_modalidad', 'Selecciona una modalidad.');
+                    haveError = true;
+                }
+            }
+
             // Verify that at least one interest or the "Otro" option is selected 
             if (interesesSeleccionados.length === 0 && !checkOtro.checked) {
                 showError('intereses','Por favor selecciona al menos un área en la que te gustaría colaborar.');
@@ -225,5 +258,8 @@ document.addEventListener("DOMContentLoaded", function() {
     var mapa = { voluntariado: 'Voluntariado', practica: 'Práctica', proyecto: 'Proyecto' };
     var valor = mapa[(new URLSearchParams(window.location.search).get('tipo') || '').toLowerCase()];
     var select = document.getElementById('tipo');
-    if (valor && select) select.value = valor;
+    if (valor && select) {
+        select.value = valor;
+        select.dispatchEvent(new Event('change'));
+    }
 })();

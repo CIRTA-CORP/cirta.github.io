@@ -88,6 +88,15 @@ document.addEventListener("DOMContentLoaded", function() {
         seccionPractica.style.display = esPractica() ? 'block' : 'none';
         // Deshabilitado = no se envía cuando no aplica
         seccionPractica.disabled = !esPractica();
+        // Texto de introducción enfocado en práctica o en voluntariado
+        const introGeneral = document.getElementById('intro-general');
+        const introPractica = document.getElementById('intro-practica');
+        if (introGeneral && introPractica) {
+            introGeneral.style.display = esPractica() ? 'none' : '';
+            introPractica.style.display = esPractica() ? '' : 'none';
+        }
+        const asunto = form && form.querySelector('input[name="_subject"]');
+        if (asunto) asunto.value = esPractica() ? 'Nueva postulación de Práctica CIRTA' : 'Nuevo registro de Voluntariado CIRTA';
         // Preguntas generales que la sección de práctica reemplaza
         document.querySelectorAll('[data-no-practica]').forEach(grupo => {
             grupo.style.display = esPractica() ? 'none' : '';

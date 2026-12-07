@@ -209,7 +209,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
             // Validate that they accepted the terms
             if (!terminos) {
-                showError('terminos','Debes aceptar las condiciones de voluntariado y uso de datos para continuar.');
+                showError('terminos','Debes aceptar el uso de tus datos para continuar.');
                 haveError=true;
             }
 

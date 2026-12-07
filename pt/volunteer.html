@@ -125,27 +125,9 @@ description: "Seja voluntário ou voluntária na CIRTA e participe de projetos d
                         <legend>Sobre o seu estágio</legend>
                         <p><em>Por enquanto, todos os nossos estágios são <strong>remotos</strong>.</em></p>
                         <div class="form-group">
-                            <label>Em qual área tecnológica você gostaria de fazer seu estágio?</label><br>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Programación y software"> Programação e desenvolvimento de software</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Electrónica"> Eletrônica</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Robótica"> Robótica</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Visión computacional e IA"> Visão computacional e inteligência artificial</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Diseño mecánico"> Design mecânico</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" id="check-area-otra" value="Otra"> Outra</label>
-                            </div>
-                            <input type="text" class="form-control" name="practica_area_otra" id="practica_area_otra" placeholder="Especifique outra área" style="display:none; margin-top: 10px;">
-                            <small id="error-practica_areas" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                            <label for="practica_area">Em qual área tecnológica você gostaria de fazer seu estágio?</label>
+                            <textarea class="form-control" name="practica_area" id="practica_area" rows="3" placeholder="Conte qual área te interessa (ex: programação, eletrônica, robótica, visão computacional, design mecânico) e por quê..."></textarea>
+                            <small id="error-practica_area" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                         </div>
                         <div class="form-group">
                             <label for="practica_horas_totales">Quantas horas totais o seu estágio exige?</label>

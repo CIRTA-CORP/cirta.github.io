@@ -94,16 +94,6 @@ document.addEventListener("DOMContentLoaded", function() {
             grupo.querySelectorAll('input, textarea, select').forEach(el => { el.disabled = esPractica(); });
         });
     };
-    // Campo "Otra" área tecnológica
-    const checkAreaOtra = document.getElementById('check-area-otra');
-    const inputAreaOtra = document.getElementById('practica_area_otra');
-    if (checkAreaOtra && inputAreaOtra) {
-        checkAreaOtra.addEventListener('change', (e) => {
-            inputAreaOtra.style.display = e.target.checked ? 'block' : 'none';
-            if (e.target.checked) inputAreaOtra.focus(); else inputAreaOtra.value = '';
-        });
-    }
-
     if (selectTipo) {
         selectTipo.addEventListener('change', actualizarSeccionPractica);
         actualizarSeccionPractica();
@@ -172,17 +162,11 @@ document.addEventListener("DOMContentLoaded", function() {
             }
             
             if (esPractica()) {
-                const areas = document.querySelectorAll('input[name="practica_areas"]:checked');
-                const checkAreaOtra = document.getElementById('check-area-otra');
-                const areaOtra = document.getElementById('practica_area_otra').value.trim();
+                const area = document.getElementById('practica_area').value.trim();
                 const horasTotales = document.getElementById('practica_horas_totales').value;
                 const periodo = document.getElementById('practica_periodo').value;
-                if (areas.length === 0 && !checkAreaOtra.checked) {
-                    showError('practica_areas', 'Selecciona al menos un área tecnológica.');
-                    haveError = true;
-                } else if (checkAreaOtra.checked && areaOtra.length < 3) {
-                    showError('practica_areas', 'Especifica la otra área tecnológica.');
-                    document.getElementById('practica_area_otra').style.border = '2px solid red';
+                if (area.length < 5 || area.length > 1000) {
+                    showError('practica_area', 'Cuéntanos qué área tecnológica te interesa (entre 5 y 1000 caracteres).');
                     haveError = true;
                 }
                 if (!horasTotales || isNaN(horasTotales) || Number(horasTotales) < 1 || Number(horasTotales) > 2000) {

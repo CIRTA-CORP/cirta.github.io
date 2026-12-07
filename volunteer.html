@@ -124,27 +124,9 @@ description: "Súmate como voluntario o voluntaria en CIRTA y participa en proye
                         <legend>Sobre tu práctica profesional</legend>
                         <p><em>Por ahora todas nuestras prácticas son <strong>remotas</strong>.</em></p>
                         <div class="form-group">
-                            <label>¿En qué área tecnológica te interesa hacer tu práctica?</label><br>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Programación y software"> Programación y desarrollo de software</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Electrónica"> Electrónica</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Robótica"> Robótica</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Visión computacional e IA"> Visión computacional e inteligencia artificial</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Diseño mecánico"> Diseño mecánico</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" id="check-area-otra" value="Otra"> Otra</label>
-                            </div>
-                            <input type="text" class="form-control" name="practica_area_otra" id="practica_area_otra" placeholder="Especifica otra área" style="display:none; margin-top: 10px;">
-                            <small id="error-practica_areas" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                            <label for="practica_area">¿En qué área tecnológica te interesa hacer tu práctica?</label>
+                            <textarea class="form-control" name="practica_area" id="practica_area" rows="3" placeholder="Cuéntanos qué área te interesa (ej: programación, electrónica, robótica, visión computacional, diseño mecánico) y por qué..."></textarea>
+                            <small id="error-practica_area" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                         </div>
                         <div class="form-group">
                             <label for="practica_horas_totales">¿Cuántas horas totales exige tu práctica?</label>

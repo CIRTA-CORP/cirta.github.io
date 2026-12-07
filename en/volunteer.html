@@ -125,27 +125,9 @@ description: "Volunteer with CIRTA and take part in robotics projects, STEAM edu
                         <legend>About your internship</legend>
                         <p><em>For now, all our internships are <strong>remote</strong>.</em></p>
                         <div class="form-group">
-                            <label>Which technology area would you like to do your internship in?</label><br>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Programación y software"> Programming and software development</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Electrónica"> Electronics</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Robótica"> Robotics</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Visión computacional e IA"> Computer vision and artificial intelligence</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" name="practica_areas" value="Diseño mecánico"> Mechanical design</label>
-                            </div>
-                            <div class="checkbox">
-                                <label><input type="checkbox" id="check-area-otra" value="Otra"> Other</label>
-                            </div>
-                            <input type="text" class="form-control" name="practica_area_otra" id="practica_area_otra" placeholder="Specify another area" style="display:none; margin-top: 10px;">
-                            <small id="error-practica_areas" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                            <label for="practica_area">Which technology area would you like to do your internship in?</label>
+                            <textarea class="form-control" name="practica_area" id="practica_area" rows="3" placeholder="Tell us which area interests you (e.g.: programming, electronics, robotics, computer vision, mechanical design) and why..."></textarea>
+                            <small id="error-practica_area" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                         </div>
                         <div class="form-group">
                             <label for="practica_horas_totales">How many total hours does your internship require?</label>

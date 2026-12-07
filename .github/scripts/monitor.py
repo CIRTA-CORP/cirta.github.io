@@ -42,6 +42,14 @@ FORM_PAGES = ["/contact.html", "/volunteer.html",
               "/en/contact.html", "/en/volunteer.html",
               "/pt/contact.html", "/pt/volunteer.html"]
 # Respuestas con las que muchos sitios bloquean a robots: aviso, no error.
+# Secciones por tipo de participación que deben existir en las páginas de voluntariado.
+PARTICIPATION_SECTIONS = {
+    "práctica": ["intro-practica", "seccion-practica", "practica_area", "practica_horas_totales",
+                 "practica_periodo", "practica_inicio", "practica_cv"],
+    "proyecto": ["intro-proyecto", "seccion-proyecto", "proyecto_tipo", "proyecto_descripcion",
+                 "proyecto_horas_semanales", "proyecto_inicio", "proyecto_compromiso"],
+    "datos académicos": ["universidad", "carrera", "anio_estudio"],
+}
 SOFT_STATUS = {401, 403, 405, 429, 999}
 SKIP_SCHEMES = ("mailto:", "tel:", "javascript:", "data:", "#", "whatsapp:")
 # Dominios que no se deben verificar (endpoints POST, servicios que no aceptan GET).
@@ -191,6 +199,13 @@ def check_forms():
             continue
         if 'class="cf-turnstile"' not in body or "data-sitekey=" not in body:
             errors.append(f"Formulario {path}: falta el widget de Turnstile")
+        if "volunteer" in path:
+            for section, ids in PARTICIPATION_SECTIONS.items():
+                missing = [i for i in ids if f'id="{i}"' not in body]
+                if missing:
+                    errors.append(f"Formulario {path}: faltan campos de {section}: {', '.join(missing)}")
+                else:
+                    oks.append(f"Formulario {path}: sección de {section} completa")
         endpoints.setdefault(m.group(1), []).append(path)
 
     for endpoint, paths in endpoints.items():

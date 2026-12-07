@@ -21,6 +21,7 @@ description: "Súmate como voluntario o voluntaria en CIRTA y participa en proye
         <div class="row">
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
 
+                <div id="intro-general">
                 <h2 id="voluntariado">Voluntariado</h2>
                 <p>¿Quieres contribuir con tu tiempo, talento e ideas? En nuestra corporación valoramos muchísimo el compromiso de quienes quieren aportar de forma voluntaria. Ya sea participando en eventos, ayudando en proyectos de investigación, en actividades de difusión o en el apoyo a comunidades, tu aporte es clave.</p>
                 <p>Para sumarte como voluntario/a, completa el formulario más abajo. Nos pondremos en contacto contigo para conversar sobre las oportunidades disponibles según tus intereses y disponibilidad. ¡Te esperamos!</p>
@@ -52,6 +53,35 @@ description: "Súmate como voluntario o voluntaria en CIRTA y participa en proye
                     <li><strong>Conversemos</strong>El equipo te contacta para conocerte y ver dónde puedes aportar.</li>
                     <li><strong>Súmate</strong>Te integras a un proyecto o actividad según tus intereses.</li>
                 </ol>
+                </div>
+                <div id="intro-practica" style="display:none;">
+                    <h2 id="practica">Práctica profesional</h2>
+                    <p>¿Necesitas hacer tu práctica? En CIRTA puedes hacerla aportando a proyectos reales de ciencia y tecnología, como Zorzal o el monitoreo marítimo con ROV.</p>
+                    <p>Por ahora todas nuestras prácticas son <strong>remotas</strong>. Puedes hacerla durante el verano, con jornada completa, o por horas durante el semestre, según lo que exija tu carrera.</p>
+
+                    <h3>¿En qué áreas?</h3>
+                    <p>Programación, electrónica, robótica, visión computacional o diseño mecánico, entre otras. En el formulario cuéntanos qué te interesa: tu experiencia no se usa para rechazar postulantes, sino para buscar un proyecto alineado a tus intereses y a lo que sabes hoy.</p>
+
+                    <h3>Cómo es el proceso</h3>
+                    <ol class="steps">
+                        <li><strong>Postula</strong>Completa el formulario con tu área de interés, las horas que exige tu práctica y el link a tu CV.</li>
+                        <li><strong>Conversemos</strong>El equipo te contacta para conocerte y buscar un proyecto que calce con tus intereses.</li>
+                        <li><strong>Comienza</strong>Te integras al proyecto en la fecha que necesitas.</li>
+                    </ol>
+                </div>
+                <div id="intro-proyecto" style="display:none;">
+                    <h2 id="proyecto">Proyectos: tesis, memoria o investigación</h2>
+                    <p>¿Estás haciendo tu tesis, memoria de título o un proyecto de investigación? En CIRTA puedes desarrollarlo en torno a nuestras líneas de trabajo, como Zorzal o el monitoreo marítimo con ROV, o proponernos tu propio tema.</p>
+                    <p>Si todavía no tienes un tema definido, cuéntanos qué te interesa y buscamos juntos una idea que sirva para tu proyecto y para nuestro trabajo.</p>
+                    <p>Durante tu proyecto recibes guía de nuestro equipo para avanzar en lo técnico y en la organización de tu trabajo.</p>
+
+                    <h3>Cómo es el proceso</h3>
+                    <ol class="steps">
+                        <li><strong>Cuéntanos tu proyecto</strong>Completa el formulario con tu idea o tema, los plazos y tu experiencia.</li>
+                        <li><strong>Conversemos</strong>El equipo te contacta para ver cómo calza tu proyecto con nuestras líneas de trabajo.</li>
+                        <li><strong>Comienza</strong>Definimos juntos el alcance y te integras al equipo.</li>
+                    </ol>
+                </div>
                 <hr>
 
                 <form id="formularioVoluntario" action="https://script.google.com/macros/s/AKfycbwiWX2IR3Q_jpX3P4yuk9QKGCo2qOJg1k01mdE621aBQK-I6KMP9kpfq7Xw0PgfK5fn/exec" method="POST">
@@ -83,6 +113,35 @@ description: "Súmate como voluntario o voluntaria en CIRTA y participa en proye
                     </div>
 
                     <div class="form-group">
+                        <label for="universidad">Universidad o institución</label>
+                        <input type="text" class="form-control" name="universidad" id="universidad" placeholder="Ej: Universidad de Chile">
+                        <small id="error-universidad" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carrera">Carrera</label>
+                        <input type="text" class="form-control" name="carrera" id="carrera" placeholder="Ej: Ingeniería Civil Eléctrica">
+                        <small id="error-carrera" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="anio_estudio">Año de estudio</label>
+                        <select class="form-control" name="anio_estudio" id="anio_estudio">
+                            <option value="">Selecciona una opción</option>
+                            <option value="1">1.er año</option>
+                            <option value="2">2.º año</option>
+                            <option value="3">3.er año</option>
+                            <option value="4">4.º año</option>
+                            <option value="5">5.º año</option>
+                            <option value="6+">6.º año o más</option>
+                            <option value="Egresado/a">Egresado/a o titulado/a</option>
+                            <option value="No estudia">No estudio actualmente</option>
+                        </select>
+                        <small id="error-anio_estudio" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                    </div>
+
+
+                    <div class="form-group">
                         <label for="tipo">Tipo de participación</label>
                         <select class="form-control" name="tipo" id="tipo">
                             <option value="Voluntariado" selected>Voluntariado</option>
@@ -91,7 +150,114 @@ description: "Súmate como voluntario o voluntaria en CIRTA y participa en proye
                         </select>
                     </div>
 
-                    <div class="form-group">
+                    <fieldset id="seccion-practica" style="display:none;">
+                        <legend>Sobre tu práctica profesional</legend>
+                        <p><em>Por ahora todas nuestras prácticas son <strong>remotas</strong>.</em></p>
+                        <div class="form-group">
+                            <label for="practica_area">¿En qué área tecnológica te interesa hacer tu práctica?</label>
+                            <textarea class="form-control" name="practica_area" id="practica_area" rows="3" placeholder="Cuéntanos qué área te interesa (ej: programación, electrónica, robótica, visión computacional, diseño mecánico) y por qué..."></textarea>
+                            <small id="error-practica_area" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="practica_horas_totales">¿Cuántas horas totales exige tu práctica?</label>
+                            <input type="number" class="form-control" name="practica_horas_totales" id="practica_horas_totales" min="1" max="2000" placeholder="Ej: 360">
+                            <small id="error-practica_horas_totales" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="practica_periodo">¿Cuándo te gustaría hacerla?</label>
+                            <select class="form-control" name="practica_periodo" id="practica_periodo">
+                                <option value="">Selecciona una opción</option>
+                                <option value="Verano">Durante el verano (jornada completa)</option>
+                                <option value="Semestre por horas">Por horas durante el semestre</option>
+                            </select>
+                            <small id="error-practica_periodo" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="practica_inicio">¿Cuándo deberías comenzar tu práctica?</label>
+                            <input type="date" class="form-control" name="practica_inicio" id="practica_inicio">
+                            <small id="error-practica_inicio" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="practica_experiencia">Tu experiencia</label>
+                            <small style="display:block; margin-bottom:5px;">La experiencia <strong>no</strong> se usa para rechazar postulantes: nos sirve para encontrar proyectos alineados a tus intereses y a tu experiencia actual.</small>
+                            <textarea class="form-control" name="practica_experiencia" id="practica_experiencia" rows="3" placeholder="Proyectos, ramos, trabajos o tecnologías que hayas usado..."></textarea>
+                            <small id="error-practica_experiencia" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="practica_cv">Link a tu CV</label>
+                            <input type="url" class="form-control" name="practica_cv" id="practica_cv" placeholder="Ej: enlace de Google Drive, LinkedIn o similar (con acceso público)">
+                            <small id="error-practica_cv" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                    </fieldset>
+
+                    <fieldset id="seccion-proyecto" style="display:none;">
+                        <legend>Sobre tu proyecto</legend>
+                        <div class="form-group">
+                            <label for="proyecto_tipo">Tipo de proyecto</label>
+                            <select class="form-control" name="proyecto_tipo" id="proyecto_tipo">
+                                <option value="">Selecciona una opción</option>
+                                <option value="Tesis o memoria">Tesis o memoria de título</option>
+                                <option value="Investigación">Proyecto de investigación</option>
+                                <option value="Proyecto de curso">Proyecto de curso</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                            <small id="error-proyecto_tipo" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_tema">¿Ya tienes un tema?</label>
+                            <select class="form-control" name="proyecto_tema" id="proyecto_tema">
+                                <option value="">Selecciona una opción</option>
+                                <option value="Tengo un tema definido">Sí, tengo un tema definido</option>
+                                <option value="Tengo una idea general">Tengo una idea general</option>
+                                <option value="Busco un tema">No, busco que me propongan uno</option>
+                            </select>
+                            <small id="error-proyecto_tema" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_descripcion">Cuéntanos sobre tu proyecto</label>
+                            <textarea class="form-control" name="proyecto_descripcion" id="proyecto_descripcion" rows="3" placeholder="Describe tu idea o tema, o el área tecnológica que te interesa (ej: robótica, visión computacional, electrónica)..."></textarea>
+                            <small id="error-proyecto_descripcion" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_profesor">Profesor/a guía (si tienes)</label>
+                            <input type="text" class="form-control" name="proyecto_profesor" id="proyecto_profesor" placeholder="Nombre y universidad">
+                            <small id="error-proyecto_profesor" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_duracion">¿Cuánto dura tu proyecto?</label>
+                            <input type="text" class="form-control" name="proyecto_duracion" id="proyecto_duracion" placeholder="Ej: 1 semestre, 1 año">
+                            <small id="error-proyecto_duracion" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_horas_semanales">Horas semanales que puedes dedicar</label>
+                            <input type="number" class="form-control" name="proyecto_horas_semanales" id="proyecto_horas_semanales" min="1" max="45" placeholder="Ej: 10">
+                            <small id="error-proyecto_horas_semanales" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_inicio">¿Cuándo te gustaría comenzar?</label>
+                            <input type="date" class="form-control" name="proyecto_inicio" id="proyecto_inicio">
+                            <small id="error-proyecto_inicio" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_compromiso">¿Qué compromiso esperas de nuestra parte?</label>
+                            <textarea class="form-control" name="proyecto_compromiso" id="proyecto_compromiso" rows="3" placeholder="Ej: reuniones periódicas, revisión de avances, apoyo técnico en un área específica..."></textarea>
+                            <small id="error-proyecto_compromiso" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_experiencia">Tu experiencia</label>
+                            <small style="display:block; margin-bottom:5px;">La experiencia <strong>no</strong> se usa para rechazar postulantes: nos sirve para encontrar proyectos alineados a tus intereses y a tu experiencia actual.</small>
+                            <textarea class="form-control" name="proyecto_experiencia" id="proyecto_experiencia" rows="3" placeholder="Proyectos, ramos, trabajos o tecnologías que hayas usado..."></textarea>
+                            <small id="error-proyecto_experiencia" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label for="proyecto_cv">Link a tu CV (opcional)</label>
+                            <input type="url" class="form-control" name="proyecto_cv" id="proyecto_cv" placeholder="Ej: enlace de Google Drive, LinkedIn o similar (con acceso público)">
+                            <small id="error-proyecto_cv" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                        </div>
+                    </fieldset>
+
+
+                    <div class="form-group" data-solo-voluntariado>
                         <label>¿En qué estás interesado/a colaborar?</label><br>
                         <div class="checkbox">
                             <label><input type="checkbox" name="intereses" value="Investigación y desarrollo"> Investigación y desarrollo</label>
@@ -112,29 +278,29 @@ description: "Súmate como voluntario o voluntaria en CIRTA y participa en proye
                         <small id="error-intereses" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group" data-solo-voluntariado>
                          <label>Disponibilidad horaria</label>
                          <input type="text" class="form-control" name="disponibilidad" id="disponibilidad" placeholder="Ej: Fines de semana, despues de las 4pm entre semana, etc.">
                          <small id="error-disponibilidad" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group" data-solo-voluntariado>
                          <label>Horas semanales</label>
                          <input type="number" class="form-control" name="horas_semanales" id="horas_semanales" min="1" placeholder="Ej: 5">
                          <small id="error-horas_semanales" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group" data-solo-voluntariado>
                         <label>Experiencia previa (breve descripción)</label>
                         <textarea class="form-control" name="experiencia" id="experiencia" rows="3" placeholder="Cuéntanos un poco sobre tu experiencia..."></textarea>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group" data-solo-voluntariado>
                         <label>¿Tienes habilidades específicas que te gustaría aportar?</label>
                         <textarea class="form-control" name="habilidades" id="habilidades" rows="3" placeholder="Ej: programación, escritura, diseño, gestión de proyectos..."></textarea>
                     </div>
 
-                    <div class="form-group">
+                    <div class="form-group" data-solo-voluntariado>
                         <label>Comentarios adicionales / ¿Por qué quieres ser voluntario/a?</label>
                         <textarea class="form-control" name="comentarios" id="comentarios" rows="3"></textarea>
                     </div>
@@ -142,7 +308,7 @@ description: "Súmate como voluntario o voluntaria en CIRTA y participa en proye
                     <div class="checkbox" style="margin-top: 20px; margin-bottom: 20px;">
                         <label>
                             <input type="checkbox" name="terminos" id="terminos"> 
-                            Entiendo que es una postulación voluntaria. CIRTA usará mis datos para evaluar mi postulación y contactarme sobre voluntariado, y los guardará según la <a href="/privacy.html" target="_blank" rel="noopener">Política de privacidad</a>.
+                            Entiendo que CIRTA usará mis datos para evaluar mi postulación y contactarme sobre ella, y los guardará según la <a href="/privacy.html" target="_blank" rel="noopener">Política de privacidad</a>.
                         </label>
                         <small id="error-terminos" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
@@ -162,7 +328,7 @@ description: "Súmate como voluntario o voluntaria en CIRTA y participa en proye
     <div id="modalConfirmacion" class="modal-overlay" style="display: none;">
     <div class="modal-box">
         <h3 style="margin-top: 0;">¿Estás seguro?</h3>
-        <p>Revisa que todos tus datos sean correctos antes de enviar tu postulación de voluntariado.</p>
+        <p>Revisa que todos tus datos sean correctos antes de enviar tu postulación.</p>
         <div class="modal-buttons">
             <button type="button" id="btn-volver" class="btn-secundario">Volver y editar</button>
             <button type="button" id="btn-mandar" class="btn-principal">Sí, Enviar</button>

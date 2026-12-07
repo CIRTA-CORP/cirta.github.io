@@ -149,6 +149,9 @@ body {
 .container p{
     text-align: left;
 }
+.container p.text-center{
+    text-align: center;
+}
 header.intro-header .page-heading h1 {
     font-size: 60px;
 }

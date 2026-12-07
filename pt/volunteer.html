@@ -84,6 +84,35 @@ description: "Seja voluntário ou voluntária na CIRTA e participe de projetos d
                     </div>
 
                     <div class="form-group">
+                        <label for="universidad">Universidade ou instituição</label>
+                        <input type="text" class="form-control" name="universidad" id="universidad" placeholder="Ex: Universidade de São Paulo">
+                        <small id="error-universidad" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carrera">Curso</label>
+                        <input type="text" class="form-control" name="carrera" id="carrera" placeholder="Ex: Engenharia Elétrica">
+                        <small id="error-carrera" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="anio_estudio">Ano de estudo</label>
+                        <select class="form-control" name="anio_estudio" id="anio_estudio">
+                            <option value="">Selecione uma opção</option>
+                            <option value="1">1º ano</option>
+                            <option value="2">2º ano</option>
+                            <option value="3">3º ano</option>
+                            <option value="4">4º ano</option>
+                            <option value="5">5º ano</option>
+                            <option value="6+">6º ano ou mais</option>
+                            <option value="Egresado/a">Formado/a</option>
+                            <option value="No estudia">Não estou estudando atualmente</option>
+                        </select>
+                        <small id="error-anio_estudio" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                    </div>
+
+
+                    <div class="form-group">
                         <label for="tipo">Tipo de participação</label>
                         <select class="form-control" name="tipo" id="tipo">
                             <option value="Voluntariado" selected>Voluntariado</option>

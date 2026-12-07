@@ -83,6 +83,35 @@ description: "Súmate como voluntario o voluntaria en CIRTA y participa en proye
                     </div>
 
                     <div class="form-group">
+                        <label for="universidad">Universidad o institución</label>
+                        <input type="text" class="form-control" name="universidad" id="universidad" placeholder="Ej: Universidad de Chile">
+                        <small id="error-universidad" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="carrera">Carrera</label>
+                        <input type="text" class="form-control" name="carrera" id="carrera" placeholder="Ej: Ingeniería Civil Eléctrica">
+                        <small id="error-carrera" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="anio_estudio">Año de estudio</label>
+                        <select class="form-control" name="anio_estudio" id="anio_estudio">
+                            <option value="">Selecciona una opción</option>
+                            <option value="1">1.er año</option>
+                            <option value="2">2.º año</option>
+                            <option value="3">3.er año</option>
+                            <option value="4">4.º año</option>
+                            <option value="5">5.º año</option>
+                            <option value="6+">6.º año o más</option>
+                            <option value="Egresado/a">Egresado/a o titulado/a</option>
+                            <option value="No estudia">No estudio actualmente</option>
+                        </select>
+                        <small id="error-anio_estudio" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
+                    </div>
+
+
+                    <div class="form-group">
                         <label for="tipo">Tipo de participación</label>
                         <select class="form-control" name="tipo" id="tipo">
                             <option value="Voluntariado" selected>Voluntariado</option>

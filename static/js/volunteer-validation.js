@@ -147,6 +147,20 @@ document.addEventListener("DOMContentLoaded", function() {
                 showError('ubicacion','La ubicación ingresada es muy corta o inválida.');
                 haveError=true;
             }
+            // Universidad, carrera y año: obligatorios en práctica, opcionales en el resto
+            const textoAcademico = [['universidad', 'la universidad o institución'], ['carrera', 'la carrera']];
+            textoAcademico.forEach(([id, nombreCampo]) => {
+                const valor = document.getElementById(id).value.trim();
+                if ((esPractica() && valor.length < 2) || valor.length > 100 || (valor && valor.length < 2)) {
+                    showError(id, `Ingresa ${nombreCampo} (entre 2 y 100 caracteres).`);
+                    haveError = true;
+                }
+            });
+            if (esPractica() && !document.getElementById('anio_estudio').value) {
+                showError('anio_estudio', 'Selecciona tu año de estudio.');
+                haveError = true;
+            }
+
             if (!esPractica() && (!validateAvailability(disponibilidad))) {
                 showError('disponibilidad', 'Por favor, detalla tu disponibilidad horaria (ej: fines de semana).');
                 haveError = true;

@@ -16,6 +16,11 @@ social:
 # Mientras esté vacía, el formulario de newsletter no se muestra.
 newsletter_endpoint: "https://script.google.com/macros/s/AKfycbyQi9EXzQx7O1N5_l_8Z6CwSnQ_KkUGqf7Haq90uZ-Qkf6xNXIE1mJHLROLIrEre1p5/exec"
 
+# ID de medición de Google Analytics 4 (G-XXXXXXXXXX).
+# Mientras esté vacío, no se carga Analytics ni se muestra el banner de cookies.
+# Analytics solo se carga si la persona acepta en el banner.
+google_analytics: "G-XLC8M940NT"
+
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
@@ -25,6 +30,7 @@ exclude:
   - Gemfile.lock
   - README.md
   - Backend-Forms.md
+  - static/img/CREDITOS.md
   - google-apps-script
   - LICENSE
   - vendor/bundle

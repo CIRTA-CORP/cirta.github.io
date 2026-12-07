@@ -88,6 +88,11 @@ document.addEventListener("DOMContentLoaded", function() {
         seccionPractica.style.display = esPractica() ? 'block' : 'none';
         // Deshabilitado = no se envía cuando no aplica
         seccionPractica.disabled = !esPractica();
+        // Preguntas generales que la sección de práctica reemplaza
+        document.querySelectorAll('[data-no-practica]').forEach(grupo => {
+            grupo.style.display = esPractica() ? 'none' : '';
+            grupo.querySelectorAll('input, textarea, select').forEach(el => { el.disabled = esPractica(); });
+        });
     };
     // Campo "Otra" área tecnológica
     const checkAreaOtra = document.getElementById('check-area-otra');
@@ -142,12 +147,12 @@ document.addEventListener("DOMContentLoaded", function() {
                 showError('ubicacion','La ubicación ingresada es muy corta o inválida.');
                 haveError=true;
             }
-            if (!validateAvailability(disponibilidad)) {
+            if (!esPractica() && (!validateAvailability(disponibilidad))) {
                 showError('disponibilidad', 'Por favor, detalla tu disponibilidad horaria (ej: fines de semana).');
                 haveError = true;
             }
 
-            if (!validateHours(horasSemanales)) {
+            if (!esPractica() && (!validateHours(horasSemanales))) {
                 showError('horas_semanales', 'Ingresa una cantidad de horas válida (entre 1 y 40).');
                 haveError = true;
             }
@@ -192,13 +197,13 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             // Verify that at least one interest or the "Otro" option is selected 
-            if (interesesSeleccionados.length === 0 && !checkOtro.checked) {
+            if (!esPractica() && (interesesSeleccionados.length === 0 && !checkOtro.checked)) {
                 showError('intereses','Por favor selecciona al menos un área en la que te gustaría colaborar.');
                 haveError=true;
             }
 
             // Verify that if they selected "Otro", they actually wrote something
-            if (checkOtro.checked && inputOtro.value.trim().length < 3) {
+            if (!esPractica() && (checkOtro.checked && inputOtro.value.trim().length < 3)) {
                 showError('intereses','Por favor especifica tu otro interés de forma clara.');
                 inputOtro.style.border = '2px solid red';
                 haveError=true;
@@ -246,7 +251,7 @@ document.addEventListener("DOMContentLoaded", function() {
             const data = new FormData(form);
             
             // If "Otro" is checked, we append that info to the interests in a clear way
-            if (checkOtro.checked && inputOtro.value) {
+            if (!esPractica() && checkOtro.checked && inputOtro.value) {
                 data.append('intereses', `Otro: ${inputOtro.value}`);
             }
             

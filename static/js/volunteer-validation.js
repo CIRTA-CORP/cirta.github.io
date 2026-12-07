@@ -236,6 +236,10 @@ document.addEventListener("DOMContentLoaded", function() {
                     showError('proyecto_inicio', 'Indica cuándo te gustaría comenzar.');
                     haveError = true;
                 }
+                if (val('proyecto_compromiso').length > 1000) {
+                    showError('proyecto_compromiso', 'Máximo 1000 caracteres.');
+                    haveError = true;
+                }
                 if (val('proyecto_experiencia').length > 1500) {
                     showError('proyecto_experiencia', 'Resume tu experiencia en máximo 1500 caracteres.');
                     haveError = true;

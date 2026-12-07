@@ -105,6 +105,10 @@ document.addEventListener("DOMContentLoaded", function() {
         const asunto = form && form.querySelector('input[name="_subject"]');
         if (asunto) asunto.value = ASUNTOS[selectTipo.value] || ASUNTOS['Voluntariado'];
     };
+    // Fechas de inicio: no permitir fechas pasadas
+    const hoy = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    document.querySelectorAll('[data-min-hoy]').forEach(campo => { campo.min = hoy; });
+
     if (selectTipo) {
         selectTipo.addEventListener('change', actualizarSeccionPractica);
         actualizarSeccionPractica();
@@ -187,8 +191,8 @@ document.addEventListener("DOMContentLoaded", function() {
                 const inicio = document.getElementById('practica_inicio').value;
                 const experiencia = document.getElementById('practica_experiencia').value.trim();
                 const cv = document.getElementById('practica_cv').value.trim();
-                if (!inicio) {
-                    showError('practica_inicio', 'Indica cuándo deberías comenzar tu práctica.');
+                if (!inicio || inicio < hoy) {
+                    showError('practica_inicio', 'Indica una fecha de inicio a partir de hoy.');
                     haveError = true;
                 }
                 if (experiencia.length > 1500) {
@@ -232,8 +236,8 @@ document.addEventListener("DOMContentLoaded", function() {
                     showError('proyecto_horas_semanales', 'Ingresa las horas semanales (entre 1 y 45).');
                     haveError = true;
                 }
-                if (!val('proyecto_inicio')) {
-                    showError('proyecto_inicio', 'Indica cuándo te gustaría comenzar.');
+                if (!val('proyecto_inicio') || val('proyecto_inicio') < hoy) {
+                    showError('proyecto_inicio', 'Indica una fecha de inicio a partir de hoy.');
                     haveError = true;
                 }
                 if (val('proyecto_compromiso').length > 1000) {

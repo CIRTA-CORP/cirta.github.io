@@ -96,19 +96,19 @@ description: "Volunteer with CIRTA and take part in robotics projects, STEAM edu
                     </div>
 
                     <div class="form-group">
-                        <label>Full name (required)</label>
+                        <label for="nombre">Full name (required)</label>
                         <input type="text" class="form-control" name="nombre" id="nombre" placeholder="Your first and last name">
                         <small id="error-nombre" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
 
                     <div class="form-group">
-                        <label>Email (required)</label>
+                        <label for="email">Email (required)</label>
                         <input type="email" class="form-control" name="email" id="email" placeholder="name@example.com">
                         <small id="error-email" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
 
                     <div class="form-group">
-                         <label>City / Region</label>
+                         <label for="ubicacion">City / Region</label>
                          <input type="text" class="form-control" name="ubicacion" id="ubicacion" placeholder="E.g.: Santiago, Metropolitan Region">
                          <small id="error-ubicacion" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
@@ -175,7 +175,7 @@ description: "Volunteer with CIRTA and take part in robotics projects, STEAM edu
                         </div>
                         <div class="form-group">
                             <label for="practica_inicio">When should your internship start?</label>
-                            <input type="date" class="form-control" name="practica_inicio" id="practica_inicio">
+                            <input type="date" class="form-control" name="practica_inicio" id="practica_inicio" data-min-hoy>
                             <small id="error-practica_inicio" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                         </div>
                         <div class="form-group">
@@ -236,7 +236,7 @@ description: "Volunteer with CIRTA and take part in robotics projects, STEAM edu
                         </div>
                         <div class="form-group">
                             <label for="proyecto_inicio">When would you like to start?</label>
-                            <input type="date" class="form-control" name="proyecto_inicio" id="proyecto_inicio">
+                            <input type="date" class="form-control" name="proyecto_inicio" id="proyecto_inicio" data-min-hoy>
                             <small id="error-proyecto_inicio" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                         </div>
                         <div class="form-group">
@@ -280,29 +280,29 @@ description: "Volunteer with CIRTA and take part in robotics projects, STEAM edu
                     </div>
 
                     <div class="form-group" data-solo-voluntariado>
-                         <label>Time availability</label>
+                         <label for="disponibilidad">Time availability</label>
                          <input type="text" class="form-control" name="disponibilidad" id="disponibilidad" placeholder="E.g.: Weekends, after 4pm on weekdays, etc.">
                          <small id="error-disponibilidad" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
 
                     <div class="form-group" data-solo-voluntariado>
-                         <label>Hours per week</label>
+                         <label for="horas_semanales">Hours per week</label>
                          <input type="number" class="form-control" name="horas_semanales" id="horas_semanales" min="1" placeholder="E.g.: 5">
                          <small id="error-horas_semanales" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
 
                     <div class="form-group" data-solo-voluntariado>
-                        <label>Previous experience (brief description)</label>
+                        <label for="experiencia">Previous experience (brief description)</label>
                         <textarea class="form-control" name="experiencia" id="experiencia" rows="3" placeholder="Tell us a bit about your experience..."></textarea>
                     </div>
 
                     <div class="form-group" data-solo-voluntariado>
-                        <label>Do you have specific skills you'd like to contribute?</label>
+                        <label for="habilidades">Do you have specific skills you'd like to contribute?</label>
                         <textarea class="form-control" name="habilidades" id="habilidades" rows="3" placeholder="E.g.: programming, writing, design, project management..."></textarea>
                     </div>
 
                     <div class="form-group" data-solo-voluntariado>
-                        <label>Additional comments / Why do you want to volunteer?</label>
+                        <label for="comentarios">Additional comments / Why do you want to volunteer?</label>
                         <textarea class="form-control" name="comentarios" id="comentarios" rows="3"></textarea>
                     </div>
 

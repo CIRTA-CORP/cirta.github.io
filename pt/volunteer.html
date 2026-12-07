@@ -96,19 +96,19 @@ description: "Seja voluntário ou voluntária na CIRTA e participe de projetos d
                     </div>
 
                     <div class="form-group">
-                        <label>Nome completo (obrigatório)</label>
+                        <label for="nombre">Nome completo (obrigatório)</label>
                         <input type="text" class="form-control" name="nombre" id="nombre" placeholder="Seu nome e sobrenome">
                         <small id="error-nombre" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
 
                     <div class="form-group">
-                        <label>E-mail (obrigatório)</label>
+                        <label for="email">E-mail (obrigatório)</label>
                         <input type="email" class="form-control" name="email" id="email" placeholder="nome@exemplo.com">
                         <small id="error-email" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
 
                     <div class="form-group">
-                         <label>Cidade / Região</label>
+                         <label for="ubicacion">Cidade / Região</label>
                          <input type="text" class="form-control" name="ubicacion" id="ubicacion" placeholder="Ex: Santiago, Região Metropolitana">
                          <small id="error-ubicacion" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
@@ -175,7 +175,7 @@ description: "Seja voluntário ou voluntária na CIRTA e participe de projetos d
                         </div>
                         <div class="form-group">
                             <label for="practica_inicio">Quando o seu estágio deveria começar?</label>
-                            <input type="date" class="form-control" name="practica_inicio" id="practica_inicio">
+                            <input type="date" class="form-control" name="practica_inicio" id="practica_inicio" data-min-hoy>
                             <small id="error-practica_inicio" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                         </div>
                         <div class="form-group">
@@ -236,7 +236,7 @@ description: "Seja voluntário ou voluntária na CIRTA e participe de projetos d
                         </div>
                         <div class="form-group">
                             <label for="proyecto_inicio">Quando você gostaria de começar?</label>
-                            <input type="date" class="form-control" name="proyecto_inicio" id="proyecto_inicio">
+                            <input type="date" class="form-control" name="proyecto_inicio" id="proyecto_inicio" data-min-hoy>
                             <small id="error-proyecto_inicio" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                         </div>
                         <div class="form-group">
@@ -280,29 +280,29 @@ description: "Seja voluntário ou voluntária na CIRTA e participe de projetos d
                     </div>
 
                     <div class="form-group" data-solo-voluntariado>
-                         <label>Disponibilidade de horário</label>
+                         <label for="disponibilidad">Disponibilidade de horário</label>
                          <input type="text" class="form-control" name="disponibilidad" id="disponibilidad" placeholder="Ex: Fins de semana, após as 16h durante a semana, etc.">
                          <small id="error-disponibilidad" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
 
                     <div class="form-group" data-solo-voluntariado>
-                         <label>Horas semanais</label>
+                         <label for="horas_semanales">Horas semanais</label>
                          <input type="number" class="form-control" name="horas_semanales" id="horas_semanales" min="1" placeholder="Ex: 5">
                          <small id="error-horas_semanales" class="error-msg" style="color: red; display: none; margin-top: 5px;"></small>
                     </div>
 
                     <div class="form-group" data-solo-voluntariado>
-                        <label>Experiência prévia (breve descrição)</label>
+                        <label for="experiencia">Experiência prévia (breve descrição)</label>
                         <textarea class="form-control" name="experiencia" id="experiencia" rows="3" placeholder="Conte-nos um pouco sobre sua experiência..."></textarea>
                     </div>
 
                     <div class="form-group" data-solo-voluntariado>
-                        <label>Você tem habilidades específicas que gostaria de contribuir?</label>
+                        <label for="habilidades">Você tem habilidades específicas que gostaria de contribuir?</label>
                         <textarea class="form-control" name="habilidades" id="habilidades" rows="3" placeholder="Ex: programação, redação, design, gestão de projetos..."></textarea>
                     </div>
 
                     <div class="form-group" data-solo-voluntariado>
-                        <label>Comentários adicionais / Por que você quer ser voluntário(a)?</label>
+                        <label for="comentarios">Comentários adicionais / Por que você quer ser voluntário(a)?</label>
                         <textarea class="form-control" name="comentarios" id="comentarios" rows="3"></textarea>
                     </div>
 

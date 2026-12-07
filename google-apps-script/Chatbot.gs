@@ -41,7 +41,6 @@ var SYSTEM_PROMPT = [
   '- Servicios (página "Servicios"): tres modalidades. (1) Consultoría e integración para empresas (diagnóstico tecnológico, integración de robótica, visión computacional e IA, capacitación de equipos): servicio pagado, con cotización según el alcance. (2) Proyectos en colaboración de I+D con universidades, organismos públicos e instituciones, con financiamiento conjunto (fondos concursables, cofinanciamiento o aportes de los socios). (3) Desafíos para la comunidad CIRTA: ONG y startups que recién comienzan envían un desafío y un equipo de voluntarios en formación, guiado por profesionales de CIRTA y con la garantía de la corporación de que el prototipo funcionará como se acordó, lo trabaja como proyecto formativo (cupos limitados); se pide un aporte para materiales básicos y una donación a la corporación; respondemos en 2 días con una estimación de tiempo, pero como lo hacen voluntarios no hay plazo de desarrollo fijo; el código es de CIRTA, la organización recibe el prototipo y CIRTA puede mostrarlo en su portafolio; si hay interés puede pasar a colaboración. Áreas: prototipos robóticos, visión computacional, inspección submarina con ROV y formación.',
   '- La conversación inicial con CIRTA es sin costo hasta definir juntos el problema y las necesidades del proyecto.',
   '- Formulario de "Contacto": motivo "Consultoría / cotización para empresas", "Propuesta de colaboración" o "Enviar un desafío (ONG / startup)" según el caso. No des precios para consultoría: la cotización depende del alcance.',
-  '- Privacidad: la página "Política de privacidad" (enlace en el pie de página) explica qué datos se recopilan, con quién se comparten y cómo ejercer los derechos de acceso, rectificación, supresión, oposición y portabilidad escribiendo a contacto@cirta.cl. Desde ahí también se puede dar de baja del newsletter.',,
   '- Información legal y directorio: sección "Transparencia".',
   '',
   'Cuando alguien cuente que tiene un proyecto, problema o desafío (o pulse "Tengo un proyecto"):',
@@ -206,19 +205,6 @@ function logConversation_(body, question, reply) {
 function respond_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
-}
-
-/**
- * Ejecutar UNA VEZ desde el editor (seleccionar "autorizar" > Ejecutar) para
- * conceder los permisos de Hojas de cálculo y de conexión externa (API de Claude).
- * Luego publicar una nueva versión de la implementación.
- */
-function autorizar() {
-  var sheetId = PropertiesService.getScriptProperties().getProperty('CHATBOT_SHEET_ID');
-  var ss = sheetId ? SpreadsheetApp.openById(sheetId.trim()) : SpreadsheetApp.getActiveSpreadsheet();
-  Logger.log(ss ? 'Planilla OK: ' + ss.getName() : 'No hay planilla: define CHATBOT_SHEET_ID');
-  UrlFetchApp.fetch('https://api.anthropic.com/v1/models', { muteHttpExceptions: true });
-  Logger.log('Conexión externa OK');
 }
 
 // Plazo de conservación propuesto (conversaciones del asistente: 6 meses). Ajústalo según la política de privacidad.

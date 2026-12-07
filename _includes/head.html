@@ -6,6 +6,7 @@
 
     <title>{{ include.title }}</title>
     {% seo title=false %}
+    {% include org-schema.html %}
 
     {% assign lang = page.lang | default: "es" %}
     {% assign prefix = "" %}

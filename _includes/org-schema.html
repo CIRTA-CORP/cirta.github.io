@@ -1,0 +1,33 @@
+{% if page.url == "/" or page.url == "/en/" or page.url == "/pt/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "@id": "https://www.cirta.cl/#organization",
+  "name": "CIRTA",
+  "legalName": "CORPORACION CIRTA",
+  "alternateName": "Corporación CIRTA",
+  "url": "https://www.cirta.cl/",
+  "logo": "https://www.cirta.cl/static/img/cirta_logo.png",
+  "description": {{ site.description | strip | jsonify }},
+  "taxID": "65.272.022-6",
+  "foundingDate": "2026-03-13",
+  "email": "contacto@cirta.cl",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Av. Rodelillo 4299",
+    "addressLocality": "Valparaíso",
+    "addressRegion": "Valparaíso",
+    "addressCountry": "CL"
+  },
+  "areaServed": "CL",
+  "knowsAbout": ["Robótica aplicada", "Inteligencia artificial", "Educación tecnológica"],
+  "sameAs": {{ site.social.links | jsonify }},
+  "potentialAction": {
+    "@type": "DonateAction",
+    "target": "https://yodono.cl/donar_fundacion/2545",
+    "recipient": { "@id": "https://www.cirta.cl/#organization" }
+  }
+}
+</script>
+{% endif %}

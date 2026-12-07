@@ -48,11 +48,13 @@ function doPost(e) {
       return ContentService.createTextOutput(JSON.stringify({ result: 'error', message: 'Email inválido.' }))
         .setMimeType(ContentService.MimeType.JSON);
     }
-    if (disponibilidad.length < 4 || disponibilidad.length > 150) {
+    // Disponibilidad y horas semanales solo se preguntan en Voluntariado
+    // (práctica y proyecto tienen sus propias preguntas).
+    if (tipo === 'Voluntariado' && (disponibilidad.length < 4 || disponibilidad.length > 150)) {
       return ContentService.createTextOutput(JSON.stringify({ result: 'error', message: 'Disponibilidad inválida.' }))
         .setMimeType(ContentService.MimeType.JSON);
     }
-    if (isNaN(horas) || horas < 1 || horas > 40) {
+    if (tipo === 'Voluntariado' && (isNaN(horas) || horas < 1 || horas > 40)) {
       return ContentService.createTextOutput(JSON.stringify({ result: 'error', message: 'Horas semanales inválidas.' }))
         .setMimeType(ContentService.MimeType.JSON);
     }
@@ -91,12 +93,18 @@ function doPost(e) {
     rowData.push("");
     rowData.push(tipo); // columna Q: tipo de participación (al final para no mover columnas existentes)
 
+    // Columnas nuevas, siempre al final para no mover las existentes (R en adelante).
+    // Ver COLUMNAS_NUEVAS más abajo para los encabezados en el mismo orden.
+    COLUMNAS_NUEVAS.forEach(function (col) {
+      rowData.push(String(params[col.campo] || '').slice(0, 1500));
+    });
+
     sheet.appendRow(rowData);
 
     // Enviar correo automático a los administradores
     var correoDestino = "contacto@cirta.cl";
     var asunto = "Postulante (" + tipo + "): " + nombre;
-    var cuerpo = "Tienes una nueva postulación de voluntariado desde la web:\n\n" +
+    var cuerpo = "Tienes una nueva postulación desde la web:\n\n" +
                  "Nombre: " + nombre + "\n" +
                  "Email: " + email + "\n" +
                  "Tipo de participación: " + tipo + "\n" +
@@ -106,6 +114,7 @@ function doPost(e) {
                  "Experiencia previa:\n" + (params.experiencia || "No indicó") + "\n\n" +
                  "Habilidades específicas:\n" + (params.habilidades || "No indicó") + "\n\n" +
                  "Comentarios adicionales:\n" + (params.comentarios || "Ninguno") + "\n\n" +
+                 detalleColumnasNuevas_(params) +
                  "Todos los datos han sido guardados automáticamente en tu base de datos (Google Sheets).";
 
     MailApp.sendEmail({
@@ -168,4 +177,49 @@ function autorizar() {
   Logger.log('Conexión con Cloudflare OK (HTTP ' + r.getResponseCode() + ')');
   var secret = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET_KEY');
   Logger.log(secret ? 'TURNSTILE_SECRET_KEY configurada (' + secret.trim().length + ' caracteres)' : 'FALTA TURNSTILE_SECRET_KEY');
+}
+
+/**
+ * Columnas agregadas a la hoja (R en adelante), en este orden.
+ * Al desplegar, escribe estos encabezados en la fila 1 desde la columna R
+ * (o ejecuta una vez agregarEncabezadosNuevos desde el editor).
+ */
+var COLUMNAS_NUEVAS = [
+  { campo: 'universidad', titulo: 'Universidad' },
+  { campo: 'carrera', titulo: 'Carrera' },
+  { campo: 'anio_estudio', titulo: 'Año de estudio' },
+  { campo: 'practica_area', titulo: 'Práctica: área tecnológica' },
+  { campo: 'practica_horas_totales', titulo: 'Práctica: horas totales' },
+  { campo: 'practica_periodo', titulo: 'Práctica: periodo' },
+  { campo: 'practica_inicio', titulo: 'Práctica: fecha de inicio' },
+  { campo: 'practica_experiencia', titulo: 'Práctica: experiencia' },
+  { campo: 'practica_cv', titulo: 'Práctica: CV' },
+  { campo: 'proyecto_tipo', titulo: 'Proyecto: tipo' },
+  { campo: 'proyecto_tema', titulo: 'Proyecto: ¿tiene tema?' },
+  { campo: 'proyecto_descripcion', titulo: 'Proyecto: descripción' },
+  { campo: 'proyecto_profesor', titulo: 'Proyecto: profesor/a guía' },
+  { campo: 'proyecto_duracion', titulo: 'Proyecto: duración' },
+  { campo: 'proyecto_horas_semanales', titulo: 'Proyecto: horas semanales' },
+  { campo: 'proyecto_inicio', titulo: 'Proyecto: fecha de inicio' },
+  { campo: 'proyecto_compromiso', titulo: 'Proyecto: compromiso esperado de CIRTA' },
+  { campo: 'proyecto_experiencia', titulo: 'Proyecto: experiencia' },
+  { campo: 'proyecto_cv', titulo: 'Proyecto: CV' }
+];
+
+/** Texto con las respuestas nuevas que vinieron, para el correo de aviso. */
+function detalleColumnasNuevas_(params) {
+  var lineas = COLUMNAS_NUEVAS
+    .filter(function (col) { return params[col.campo]; })
+    .map(function (col) { return col.titulo + ': ' + params[col.campo]; });
+  return lineas.length ? lineas.join('\n') + '\n\n' : '';
+}
+
+/**
+ * Ejecutar UNA VEZ desde el editor: escribe los encabezados de COLUMNAS_NUEVAS
+ * en la fila 1, desde la columna R (18). No toca las columnas A–Q.
+ */
+function agregarEncabezadosNuevos() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var titulos = COLUMNAS_NUEVAS.map(function (col) { return col.titulo; });
+  sheet.getRange(1, 18, 1, titulos.length).setValues([titulos]);
 }

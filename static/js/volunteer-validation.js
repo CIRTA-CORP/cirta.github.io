@@ -105,6 +105,10 @@ document.addEventListener("DOMContentLoaded", function() {
         const asunto = form && form.querySelector('input[name="_subject"]');
         if (asunto) asunto.value = ASUNTOS[selectTipo.value] || ASUNTOS['Voluntariado'];
     };
+    // Fechas de inicio: no permitir fechas pasadas
+    const hoy = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    document.querySelectorAll('[data-min-hoy]').forEach(campo => { campo.min = hoy; });
+
     if (selectTipo) {
         selectTipo.addEventListener('change', actualizarSeccionPractica);
         actualizarSeccionPractica();
@@ -187,8 +191,8 @@ document.addEventListener("DOMContentLoaded", function() {
                 const inicio = document.getElementById('practica_inicio').value;
                 const experiencia = document.getElementById('practica_experiencia').value.trim();
                 const cv = document.getElementById('practica_cv').value.trim();
-                if (!inicio) {
-                    showError('practica_inicio', 'Indica cuándo deberías comenzar tu práctica.');
+                if (!inicio || inicio < hoy) {
+                    showError('practica_inicio', 'Indica una fecha de inicio a partir de hoy.');
                     haveError = true;
                 }
                 if (experiencia.length > 1500) {
@@ -232,8 +236,8 @@ document.addEventListener("DOMContentLoaded", function() {
                     showError('proyecto_horas_semanales', 'Ingresa las horas semanales (entre 1 y 45).');
                     haveError = true;
                 }
-                if (!val('proyecto_inicio')) {
-                    showError('proyecto_inicio', 'Indica cuándo te gustaría comenzar.');
+                if (!val('proyecto_inicio') || val('proyecto_inicio') < hoy) {
+                    showError('proyecto_inicio', 'Indica una fecha de inicio a partir de hoy.');
                     haveError = true;
                 }
                 if (val('proyecto_compromiso').length > 1000) {
@@ -297,6 +301,39 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
+    // Confirmación fija en la página (sin redirigir), en el idioma de la página y según el tipo
+    const CONFIRMACION = {
+        es: { titulo: '¡Postulación enviada!', volver: 'Volver al inicio', inicio: '/',
+              Voluntariado: 'Recibimos tu postulación de voluntariado. Te escribiremos a tu correo para conversar sobre cómo puedes participar.',
+              'Práctica': 'Recibimos tu postulación de práctica. Te escribiremos a tu correo para conversar y buscar un proyecto alineado a tus intereses.',
+              Proyecto: 'Recibimos la información de tu proyecto. Te escribiremos a tu correo para conversar sobre cómo calza con nuestras líneas de trabajo.' },
+        en: { titulo: 'Application sent!', volver: 'Back to home', inicio: '/en/',
+              Voluntariado: 'We received your volunteer application. We will email you to talk about how you can get involved.',
+              'Práctica': 'We received your internship application. We will email you to talk and find a project aligned with your interests.',
+              Proyecto: 'We received your project information. We will email you to talk about how it fits our lines of work.' },
+        pt: { titulo: 'Candidatura enviada!', volver: 'Voltar ao início', inicio: '/pt/',
+              Voluntariado: 'Recebemos sua candidatura de voluntariado. Vamos te escrever por e-mail para conversar sobre como você pode participar.',
+              'Práctica': 'Recebemos sua candidatura de estágio. Vamos te escrever por e-mail para conversar e encontrar um projeto alinhado aos seus interesses.',
+              Proyecto: 'Recebemos as informações do seu projeto. Vamos te escrever por e-mail para conversar sobre como ele se encaixa nas nossas linhas de trabalho.' }
+    };
+    const mostrarConfirmacion = () => {
+        const idioma = (document.documentElement.lang || 'es').slice(0, 2);
+        const t = CONFIRMACION[idioma] || CONFIRMACION.es;
+        const tipo = (selectTipo && selectTipo.value) || 'Voluntariado';
+        const caja = document.createElement('div');
+        caja.id = 'confirmacion-envio';
+        caja.setAttribute('role', 'status');
+        caja.style.cssText = 'padding: 30px; margin: 20px 0; border: 2px solid #2e7d32; border-radius: 8px; text-align: center;';
+        const h = document.createElement('h3'); h.textContent = t.titulo;
+        const p = document.createElement('p'); p.textContent = t[tipo] || t.Voluntariado;
+        const link = document.createElement('a'); link.href = t.inicio; link.className = 'btn btn-default'; link.textContent = t.volver;
+        caja.append(h, p, link);
+        modal.style.display = 'none';
+        form.style.display = 'none';
+        form.parentNode.insertBefore(caja, form);
+        caja.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
     if (btnMandar) {
         btnMandar.addEventListener('click', function() {
             // Modal mode "Enviando..."
@@ -316,13 +353,7 @@ document.addEventListener("DOMContentLoaded", function() {
             }).then(response => response.json()).then(res => {
                 // Apps Script siempre responde HTTP 200: el éxito real viene en res.result
                 if (res && res.result === 'success') {
-                    modal.querySelector('h3').innerText = '¡Postulación enviada con éxito!';
-                    modal.querySelector('p').innerText = 'Nos pondremos en contacto contigo pronto. Serás redirigido...';
-                    
-                    setTimeout(() => {
-                        form.reset();
-                        window.location.href = "/";
-                    }, 3000); 
+                    mostrarConfirmacion();
                 } else {
                     modal.querySelector('h3').innerText = 'Hubo un error';
                     modal.querySelector('p').innerText = (res && (res.message || res.error)) || 'No se pudo enviar. Intenta nuevamente.';
